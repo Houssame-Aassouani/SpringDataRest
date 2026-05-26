@@ -1,0 +1,32 @@
+services:
+  mysql-db:
+    image: mysql:8
+    container_name: mysql-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: miola
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks:
+      - miola-network
+
+  backend:
+    build:
+      context: ./backend
+    container_name: spring-backend
+    depends_on:
+      - mysql-db
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+    ports:
+      - "8081:8081"
+    networks:
+      - miola-network
+
+volumes:
+  mysql-data:
+
+networks:
+  miola-network:
